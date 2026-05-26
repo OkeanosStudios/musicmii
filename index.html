@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ōkeanós Studios</title>
+<meta name="description" content="Ōkeanós Studios builds clean, private, beautifully-made apps. Maker of MusicMii — your music, your way." />
+<link rel="icon" type="image/png" href="okeanos-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #060814;
+    --bg-2: #0c1130;
+    --ink: #f3ecff;
+    --ink-dim: #b3a4d4;
+    --ink-faint: #7c6ba3;
+    --pink: #e06aff;
+    --blue: #5b7cff;
+    --gold: #f0c950;
+    --grad: linear-gradient(120deg, #e06aff 0%, #b06aff 45%, #5b7cff 100%);
+    --grad-studio: linear-gradient(120deg, #d9c061 0%, #e8e2f0 50%, #8fa8ff 100%);
+    --surface: rgba(255,255,255,0.04);
+    --border: rgba(150,170,255,0.14);
+    --maxw: 1080px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Sora', system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Atmospheric background: deep navy + gold studio glows (studio brand) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(60% 50% at 22% 16%, rgba(60,80,200,0.20), transparent 60%),
+      radial-gradient(50% 45% at 82% 26%, rgba(230,190,70,0.10), transparent 60%),
+      radial-gradient(55% 55% at 50% 100%, rgba(70,60,180,0.14), transparent 70%);
+    z-index: -2;
+    pointer-events: none;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(14px);
+    background: rgba(7,3,15,0.6);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px; max-width: var(--maxw); margin: 0 auto; padding: 0 28px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.2px; font-size: 18px; }
+  .brand img { width: 38px; height: 38px; filter: drop-shadow(0 0 12px rgba(120,140,255,0.45)); }
+  .nav-links { display: flex; gap: 26px; }
+  .nav-links a {
+    color: var(--ink-dim); text-decoration: none; font-size: 14px; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  @media (max-width: 620px){ .nav-links { display: none; } }
+
+  /* ---------- HERO ---------- */
+  header.hero {
+    position: relative;
+    padding: 96px 0 80px;
+    text-align: center;
+  }
+  .hero-mark {
+    width: 230px; height: auto; margin: 0 auto 26px;
+    display: block;
+    filter: drop-shadow(0 18px 55px rgba(90,110,230,0.45));
+    animation: floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-12px) } }
+
+  .eyebrow {
+    font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 18px; font-weight: 600;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(40px, 8vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -1px;
+    margin-bottom: 22px;
+  }
+  h1 .grad {
+    background: var(--grad-studio);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lede {
+    font-size: clamp(16px, 2.4vw, 20px);
+    color: var(--ink-dim);
+    max-width: 620px; margin: 0 auto 38px;
+  }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 14px 26px; border-radius: 14px;
+    font-weight: 600; font-size: 15px; text-decoration: none;
+    transition: transform .15s, box-shadow .25s;
+  }
+  .btn-primary {
+    background: var(--grad); color: #fff;
+    box-shadow: 0 10px 30px rgba(150,80,255,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(150,80,255,0.55); }
+  .btn-ghost {
+    color: var(--ink); border: 1px solid var(--border); background: var(--surface);
+  }
+  .btn-ghost:hover { transform: translateY(-2px); border-color: rgba(200,160,255,0.4); }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 72px 0; position: relative; }
+  .section-tag {
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 600; margin-bottom: 14px;
+  }
+  h2 {
+    font-family: 'Fraunces', serif; font-weight: 600;
+    font-size: clamp(28px, 5vw, 42px); letter-spacing: -0.5px; margin-bottom: 18px;
+  }
+  .muted { color: var(--ink-dim); max-width: 640px; }
+
+  /* App showcase card */
+  .app-card {
+    display: grid; grid-template-columns: 150px 1fr; gap: 32px; align-items: center;
+    background: linear-gradient(160deg, rgba(224,106,255,0.08), rgba(91,124,255,0.05));
+    border: 1px solid var(--border);
+    border-radius: 26px; padding: 38px;
+    position: relative; overflow: hidden;
+  }
+  .app-card::after {
+    content: ""; position: absolute; right: -40px; top: -40px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(176,90,255,0.22), transparent 70%);
+    pointer-events: none;
+  }
+  .app-card img { width: 150px; height: 150px; border-radius: 32px; filter: drop-shadow(0 10px 30px rgba(150,80,255,0.4)); }
+  .app-card h3 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+  .app-card .tagline { color: var(--ink-dim); margin-bottom: 18px; }
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 600;
+    padding: 6px 13px; border-radius: 999px;
+    background: rgba(176,90,255,0.16); color: #d6b8ff;
+    border: 1px solid rgba(200,160,255,0.25);
+  }
+  @media (max-width: 620px){
+    .app-card { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 30px; }
+  }
+
+  /* Feature chips */
+  .features { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .chip {
+    font-size: 13px; color: var(--ink-dim);
+    padding: 8px 14px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+
+  /* Divider waveform */
+  .wave {
+    display: flex; align-items: flex-end; justify-content: center; gap: 5px;
+    height: 46px; margin: 8px 0 0; opacity: 0.5;
+  }
+  .wave span {
+    width: 4px; border-radius: 3px;
+    background: var(--grad);
+    animation: bar 1.4s ease-in-out infinite;
+  }
+  @keyframes bar { 0%,100%{ height: 8px } 50%{ height: 40px } }
+
+  /* ---------- PRIVACY ---------- */
+  #privacy .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 34px;
+  }
+  #privacy h3 { font-size: 18px; margin: 22px 0 8px; font-weight: 700; }
+  #privacy p { color: var(--ink-dim); margin-bottom: 10px; }
+  #privacy .stamp { color: var(--ink-faint); font-size: 13px; margin-bottom: 18px; }
+  #privacy strong { color: var(--ink); }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--border); padding: 40px 0 60px; text-align: center;
+    color: var(--ink-faint); font-size: 14px;
+  }
+  footer a { color: var(--ink-dim); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+  .footer-brand { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
+  .footer-brand img { width: 34px; height: 34px; }
+  .footer-brand span { font-weight: 700; color: var(--ink); font-size: 16px; }
+
+  /* reveal on load */
+  .reveal { opacity: 0; transform: translateY(18px); animation: rise .8s ease forwards; }
+  .reveal.d1 { animation-delay: .08s; }
+  .reveal.d2 { animation-delay: .16s; }
+  .reveal.d3 { animation-delay: .24s; }
+  .reveal.d4 { animation-delay: .32s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <img src="okeanos-logo.png" alt="Ōkeanós Studios" />
+      Ōkeanós&nbsp;Studios
+    </div>
+    <div class="nav-links">
+      <a href="#apps">Apps</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="hero-mark reveal" src="okeanos-logo.png" alt="Ōkeanós Studios crest" />
+    <div class="eyebrow reveal d1">Ōkeanós Studios</div>
+    <h1 class="reveal d2">We build apps that<br><span class="grad">respect your music.</span></h1>
+    <p class="lede reveal d3">A small studio making clean, fast, private software — no ads, no tracking, no nonsense. Just tools that do their job beautifully.</p>
+    <div class="cta-row reveal d4">
+      <a class="btn btn-primary" href="#apps">Meet MusicMii</a>
+      <a class="btn btn-ghost" href="#privacy">Our privacy promise</a>
+    </div>
+    <div class="wave reveal d4" aria-hidden="true">
+      <span style="animation-delay:0s"></span>
+      <span style="animation-delay:.1s"></span>
+      <span style="animation-delay:.2s"></span>
+      <span style="animation-delay:.3s"></span>
+      <span style="animation-delay:.2s"></span>
+      <span style="animation-delay:.1s"></span>
+      <span style="animation-delay:0s"></span>
+    </div>
+  </div>
+</header>
+
+<section id="apps">
+  <div class="wrap">
+    <div class="section-tag">Our apps</div>
+    <h2>MusicMii</h2>
+    <p class="muted">A clean, fast, beautiful player for the music already on your phone.</p>
+
+    <div class="app-card" style="margin-top: 30px;">
+      <img src="musicmii-icon.png" alt="MusicMii icon" />
+      <div>
+        <h3>MusicMii</h3>
+        <div class="tagline">Your music, your way.</div>
+        <span class="badge">Coming soon to Google Play</span>
+        <div class="features">
+          <span class="chip">Truly offline</span>
+          <span class="chip">No ads · no tracking</span>
+          <span class="chip">Choose your folders</span>
+          <span class="chip">Custom playlists &amp; artwork</span>
+          <span class="chip">Built-in equalizer</span>
+          <span class="chip">Home-screen widgets</span>
+          <span class="chip">Edit song info</span>
+          <span class="chip">Drag to reorder</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="section-tag">Privacy</div>
+    <h2>We don't want your data.</h2>
+    <p class="muted" style="margin-bottom: 28px;">MusicMii collects nothing, sends nothing, and tracks nothing. Here's the full policy.</p>
+
+    <div class="panel">
+      <div class="stamp">MusicMii Privacy Policy · Last updated May 26, 2026</div>
+
+      <p>Ōkeanós Studios ("we", "us") built MusicMii as a free local music player. The short version: <strong>MusicMii does not collect, store, transmit, or share any personal data.</strong></p>
+
+      <h3>Information we collect</h3>
+      <p><strong>None.</strong> MusicMii does not collect any personal information. We have no servers, no analytics, and we do not track you.</p>
+
+      <h3>How the app uses device permissions</h3>
+      <p>MusicMii requests access to the audio/media files on your device for one reason: to find and play your music. This happens entirely on your device. Your music, playlists, and related information never leave your phone and are never sent to us or anyone else.</p>
+      <p><strong>Music/audio access</strong> — used only to read the songs on your device so the app can display and play them. <strong>Notifications</strong> — used only to show playback controls while music is playing.</p>
+      <p>All data the app creates — playlists, hidden-song choices, folder selections, custom song info, and custom artwork — is stored locally on your device. Deleting the app removes this data.</p>
+
+      <h3>Data sharing</h3>
+      <p>We do not share any data with third parties, because we do not collect any in the first place.</p>
+
+      <h3>Children's privacy</h3>
+      <p>MusicMii does not collect data from anyone, including children.</p>
+
+      <h3>Changes to this policy</h3>
+      <p>If this policy changes, the updated version will be posted at this same page with a new "last updated" date.</p>
+
+      <h3>Contact</h3>
+      <p>Questions about this policy? Email us at <strong><a href="mailto:dev.okeanosstudios@gmail.com" style="color:#d6b8ff;">dev.okeanosstudios@gmail.com</a></strong>.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-brand">
+      <img src="okeanos-logo.png" alt="" />
+      <span>Ōkeanós Studios</span>
+    </div>
+    <p>Made with care. &nbsp;·&nbsp; <a href="mailto:dev.okeanosstudios@gmail.com">dev.okeanosstudios@gmail.com</a></p>
+    <p style="margin-top:10px; color: var(--ink-faint);">&copy; 2026 Ōkeanós Studios. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
